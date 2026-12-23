@@ -21,7 +21,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       background: #e9edf1;
       border-top: 2px solid #ffffff;
@@ -177,35 +177,134 @@
     ul, ol { margin: 6px 0 12px; padding-left: 20px; }
     li { margin-bottom: 4px; }
 
-    .gallery-grid {
+    /* Job Boxes + Cycle Controls */
+    .job-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
       margin: 10px 0 16px;
     }
-    .thumb-card {
-      border: 1px solid #8c9cac;
+    .job-box {
+      border: 1px solid #6b7c8c;
       background: #f4f7fa;
-      padding: 6px;
-      font-size: 11px;
+      box-shadow: inset 1px 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
     }
-    .thumb-card a {
-      display: block;
-      text-decoration: none;
-      color: #0f2437;
+    .job-header {
+      background: #0f2437;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-bottom: 2px solid #c9973b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: bold;
     }
-    .thumb-card img {
+    .job-count {
+      font-size: 10px;
+      color: #f0cf8b;
+      white-space: nowrap;
+    }
+    .job-stage {
+      position: relative;
+      background: #1b2836;
+      cursor: zoom-in;
+    }
+    .job-stage img {
       width: 100%;
-      height: 125px;
+      height: 185px;
       object-fit: cover;
       display: block;
-      border: 1px solid #4a5968;
-      background: #dce3ea;
     }
-    .thumb-title {
-      font-weight: bold;
-      margin-top: 5px;
+    .job-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      background: #dce3ea;
+      border-top: 1px solid #8c9cac;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .job-btn {
+      background: #f5f7f9;
       color: #0f2437;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #4a5968;
+      border-bottom: 1px solid #4a5968;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .job-btn:hover {
+      background: #0f2437;
+      color: #ffffff;
+    }
+    .job-caption {
+      flex: 1;
+      text-align: center;
+      color: #203142;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Expandable Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 23, 0.9);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-panel {
+      max-width: 920px;
+      width: 100%;
+      background: #e9edf1;
+      border: 2px solid #c9973b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-bar {
+      background: #0f2437;
+      color: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+      gap: 10px;
+    }
+    .lightbox-img-wrap {
+      background: #0c141c;
+      padding: 10px;
+      text-align: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: inline-block;
+    }
+    .lightbox-footer {
+      background: #d5dce3;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
     }
 
     .btn-link {
@@ -267,7 +366,7 @@
         <a href="#services">&raquo; Services</a>
         <a href="#materials">&raquo; Materials &amp; Specs</a>
         <a href="#repairs">&raquo; Repair Bench</a>
-        <a href="#gallery">&raquo; Work Log &amp; Photos</a>
+        <a href="#gallery">&raquo; Work by Job Type</a>
         <a href="#quote">&raquo; Request a Quote</a>
 
         <div class="sidebar-box">
@@ -285,8 +384,8 @@
 
         <h2 id="services">What We Do</h2>
         <ul>
-          <li><strong>Custom Fabrication:</strong> Dodgers, biminis, sail repairs, sail covers, helm &amp; winch covers, and fitted equipment covers built from scratch or existing templates.</li>
-          <li><strong>Restitching &amp; Reinforcement:</strong> Re-sewing blown seams, patching chafe points, and adding webbing or reinforcements.</li>
+          <li><strong>Custom Fabrication:</strong> Dodgers, biminis, sail covers, helm &amp; winch covers, and fitted equipment covers built from scratch or existing templates.</li>
+          <li><strong>Restitching &amp; Reinforcement:</strong> Re-sewing blown UV seams, patching chafe points, and adding wear leather or webbing reinforcements.</li>
           <li><strong>Clear Vinyl &amp; Windows:</strong> Replacing cloudy, cracked, or yellowed dodger and enclosure window panels.</li>
           <li><strong>Hardware &amp; Fasteners:</strong> Installing and replacing marine snaps, turn-buttons, zippers, track slides, and tie-down straps.</li>
         </ul>
@@ -311,27 +410,9 @@
           <li>Torn grommet/snap pull-out patching and backing reinforcement</li>
         </ul>
 
-        <h2 id="gallery">Work Log &amp; Bench Photos</h2>
-        <p>Click any photo to open full size.</p>
-        <div class="gallery-grid">
-          <div class="thumb-card"><a href="Fender%20Cover%20Side%20View.jpg" target="_blank" rel="noopener"><img src="Fender%20Cover%20Side%20View.jpg" alt="Fender cover side view" /><div class="thumb-title">Fender Cover (Side)</div></a></div>
-          <div class="thumb-card"><a href="Fender%20Cover%20Top%20View.jpg" target="_blank" rel="noopener"><img src="Fender%20Cover%20Top%20View.jpg" alt="Fender cover top view" /><div class="thumb-title">Fender Cover (Top)</div></a></div>
-          <div class="thumb-card"><a href="Fender%20Covers%20WIP.jpg" target="_blank" rel="noopener"><img src="Fender%20Covers%20WIP.jpg" alt="Fender covers work in progress" /><div class="thumb-title">Fender Covers (WIP)</div></a></div>
-          <div class="thumb-card"><a href="Custom%20Lanyard.jpg" target="_blank" rel="noopener"><img src="Custom%20Lanyard.jpg" alt="Custom lanyard" /><div class="thumb-title">Custom Lanyard</div></a></div>
-          <div class="thumb-card"><a href="Anti%20Chafe.jpg" target="_blank" rel="noopener"><img src="Anti%20Chafe.jpg" alt="Anti chafe sleeve" /><div class="thumb-title">Anti-Chafe Sleeve</div></a></div>
-          <div class="thumb-card"><a href="Sail%20Patched.jpg" target="_blank" rel="noopener"><img src="Sail%20Patched.jpg" alt="Patched sail" /><div class="thumb-title">Sail Patching</div></a></div>
-          <div class="thumb-card"><a href="Sail%20Repair%20Post%20Install.jpg" target="_blank" rel="noopener"><img src="Sail%20Repair%20Post%20Install.jpg" alt="Sail repair post install" /><div class="thumb-title">Post-Install Sail Check</div></a></div>
-          <div class="thumb-card"><a href="Herringbone%20Stitch.jpg" target="_blank" rel="noopener"><img src="Herringbone%20Stitch.jpg" alt="Herringbone stitch" /><div class="thumb-title">Herringbone Stitch</div></a></div>
-          <div class="thumb-card"><a href="Scapa%20WIP.jpg" target="_blank" rel="noopener"><img src="Scapa%20WIP.jpg" alt="Scapa work in progress" /><div class="thumb-title">Scapa (WIP)</div></a></div>
-          <div class="thumb-card"><a href="Scapa%20Panels%20WIP.jpg" target="_blank" rel="noopener"><img src="Scapa%20Panels%20WIP.jpg" alt="Scapa panels work in progress" /><div class="thumb-title">Scapa Panels (WIP)</div></a></div>
-          <div class="thumb-card"><a href="Sewing%20Machines.jpg" target="_blank" rel="noopener"><img src="Sewing%20Machines.jpg" alt="Sewing machines" /><div class="thumb-title">Sewing Machines</div></a></div>
-          <div class="thumb-card"><a href="Work%20Station.jpg" target="_blank" rel="noopener"><img src="Work%20Station.jpg" alt="Work station" /><div class="thumb-title">Work Station</div></a></div>
-          <div class="thumb-card"><a href="Material%20Pile.jpg" target="_blank" rel="noopener"><img src="Material%20Pile.jpg" alt="Material pile" /><div class="thumb-title">Material Stock</div></a></div>
-          <div class="thumb-card"><a href="Outdoor%20Spools.jpg" target="_blank" rel="noopener"><img src="Outdoor%20Spools.jpg" alt="Outdoor spools" /><div class="thumb-title">Outdoor Rolls</div></a></div>
-          <div class="thumb-card"><a href="Webbing%20Spools.jpg" target="_blank" rel="noopener"><img src="Webbing%20Spools.jpg" alt="Webbing spools" /><div class="thumb-title">Webbing Spools</div></a></div>
-          <div class="thumb-card"><a href="unnamed.jpg" target="_blank" rel="noopener"><img src="unnamed.jpg" alt="Shop photo 1" /><div class="thumb-title">Shop Shot 1</div></a></div>
-          <div class="thumb-card"><a href="unnamed-1.jpg" target="_blank" rel="noopener"><img src="unnamed-1.jpg" alt="Shop photo 2" /><div class="thumb-title">Shop Shot 2</div></a></div>
-        </div>
+        <h2 id="gallery">Work by Job Type</h2>
+        <p>Use <strong>Prev / Next</strong> to cycle photos inside each job box, or click any photo to expand and step through that job’s full set.</p>
+        <div id="job-grid" class="job-grid"></div>
 
         <h2 id="quote">Request a Quote</h2>
         <ol>
@@ -350,5 +431,193 @@
       <span>Quotes: caelanbacon@gmail.com</span>
     </footer>
   </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded job photo viewer">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span id="lb-title">Job Photo</span>
+        <button id="lb-close" class="job-btn" type="button">Close (Esc)</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <button id="lb-prev" class="job-btn" type="button">&laquo; Prev in Job</button>
+        <span id="lb-meta"></span>
+        <button id="lb-next" class="job-btn" type="button">Next in Job &raquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const JOB_SECTIONS = [
+      {
+        title: "Full Enclosures",
+        photos: [
+          { label: "Beige Aft Port", file: "Full Enclosure Beige Aft Port.jpg" },
+          { label: "Beige Aft Starboard", file: "Full Enclosure Beige Aft Sarboard.jpg" },
+          { label: "Beige Aft", file: "Full Enclosure Beige Aft.jpg" },
+          { label: "Beige Interior", file: "Full Enclosure Beige Interior.jpg" },
+          { label: "Beige Starboard", file: "Full Enclosure Beige Starboard.jpg" }
+        ]
+      },
+      {
+        title: "Custom Fender Covers",
+        photos: [
+          { label: "Side View", file: "Fender Cover Side View.jpg" },
+          { label: "Top View", file: "Fender Cover Top View.jpg" },
+          { label: "Work in Progress", file: "Fender Covers WIP.jpg" }
+        ]
+      },
+      {
+        title: "Halyard Loop Repairs",
+        photos: [
+          { label: "Bosun Chair View", file: "Bosun Chair View.jpg" },
+          { label: "Main Halyard Loop After A", file: "Main Halyard Loop After A.jpg" },
+          { label: "Main Halyard Loop After B", file: "Main Halyard Loop After B.jpg" },
+          { label: "Main Halyard Loop Before", file: "Main Halyard Loop Before.jpg" }
+        ]
+      },
+      {
+        title: "Sail Repairs with Dacron Patches",
+        photos: [
+          { label: "Patch Job A (Before)", file: "Sail Patch Jobs A (Before).jpg" },
+          { label: "Patch Job B", file: "Sail Patch Jobs B.jpg" },
+          { label: "Patch Job C", file: "Sail Patch Jobs C.jpg" },
+          { label: "Patch Job D", file: "Sail Patch Jobs D.jpg" }
+        ]
+      },
+      {
+        title: "Sail Stitch Repairs",
+        photos: [
+          { label: "Herringbone Stitch", file: "Herringbone Stitch.jpg" },
+          { label: "Post Install", file: "Sail Repair Post Install.jpg" }
+        ]
+      },
+      {
+        title: "Custom Chafe Protection",
+        photos: [
+          { label: "Anti-Chafe Sleeve", file: "Anti Chafe.jpg" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("job-grid");
+    const state = JOB_SECTIONS.map(() => 0);
+
+    function photoUrl(file) {
+      return encodeURI(file);
+    }
+
+    function renderGrid() {
+      grid.innerHTML = "";
+      JOB_SECTIONS.forEach((job, jobIdx) => {
+        const photoIdx = state[jobIdx];
+        const current = job.photos[photoIdx];
+
+        const box = document.createElement("div");
+        box.className = "job-box";
+
+        const header = document.createElement("div");
+        header.className = "job-header";
+        header.innerHTML = `<span>${job.title}</span><span class="job-count">${photoIdx + 1} / ${job.photos.length}</span>`;
+
+        const stage = document.createElement("div");
+        stage.className = "job-stage";
+        stage.title = "Click to expand";
+        const img = document.createElement("img");
+        img.src = photoUrl(current.file);
+        img.alt = `${job.title} — ${current.label}`;
+        stage.appendChild(img);
+        stage.addEventListener("click", () => openLightbox(jobIdx, state[jobIdx]));
+
+        const controls = document.createElement("div");
+        controls.className = "job-controls";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "job-btn";
+        prevBtn.textContent = "Prev";
+        prevBtn.addEventListener("click", () => {
+          state[jobIdx] = (state[jobIdx] - 1 + job.photos.length) % job.photos.length;
+          renderGrid();
+        });
+
+        const caption = document.createElement("span");
+        caption.className = "job-caption";
+        caption.textContent = current.label;
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "job-btn";
+        nextBtn.textContent = "Next";
+        nextBtn.addEventListener("click", () => {
+          state[jobIdx] = (state[jobIdx] + 1) % job.photos.length;
+          renderGrid();
+        });
+
+        controls.append(prevBtn, caption, nextBtn);
+        box.append(header, stage, controls);
+        grid.appendChild(box);
+      });
+    }
+
+    const lb = document.getElementById("lightbox");
+    const lbTitle = document.getElementById("lb-title");
+    const lbImg = document.getElementById("lb-img");
+    const lbMeta = document.getElementById("lb-meta");
+    const lbClose = document.getElementById("lb-close");
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+
+    let activeJob = 0;
+    let activePhoto = 0;
+
+    function syncLightbox() {
+      const job = JOB_SECTIONS[activeJob];
+      const photo = job.photos[activePhoto];
+      lbTitle.textContent = `${job.title} — ${photo.label}`;
+      lbImg.src = photoUrl(photo.file);
+      lbImg.alt = `${job.title} — ${photo.label}`;
+      lbMeta.textContent = `Photo ${activePhoto + 1} of ${job.photos.length}`;
+      state[activeJob] = activePhoto;
+      renderGrid();
+    }
+
+    function openLightbox(jobIdx, photoIdx) {
+      activeJob = jobIdx;
+      activePhoto = photoIdx;
+      syncLightbox();
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    lbPrev.addEventListener("click", () => {
+      const len = JOB_SECTIONS[activeJob].photos.length;
+      activePhoto = (activePhoto - 1 + len) % len;
+      syncLightbox();
+    });
+    lbNext.addEventListener("click", () => {
+      const len = JOB_SECTIONS[activeJob].photos.length;
+      activePhoto = (activePhoto + 1) % len;
+      syncLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") lbPrev.click();
+      if (e.key === "ArrowRight") lbNext.click();
+    });
+
+    renderGrid();
+  </script>
 </body>
 </html>
