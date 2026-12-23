@@ -208,4 +208,428 @@
       color: #f0cf8b;
       white-space: nowrap;
     }
-    .job
+    .job-stage {
+      position: relative;
+      background: #1b2836;
+      cursor: zoom-in;
+    }
+    .job-stage img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+    .job-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      background: #dce3ea;
+      border-top: 1px solid #8c9cac;
+      gap: 6px;
+    }
+    .job-btn {
+      background: #f5f7f9;
+      color: #0f2437;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #4a5968;
+      border-bottom: 1px solid #4a5968;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .job-btn:hover {
+      background: #0f2437;
+      color: #ffffff;
+    }
+
+    /* Expandable Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 23, 0.9);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-panel {
+      max-width: 920px;
+      width: 100%;
+      background: #e9edf1;
+      border: 2px solid #c9973b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-bar {
+      background: #0f2437;
+      color: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+      gap: 10px;
+    }
+    .lightbox-img-wrap {
+      background: #0c141c;
+      padding: 10px;
+      text-align: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      display: inline-block;
+    }
+    .lightbox-footer {
+      background: #d5dce3;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 7px 14px;
+      background: #0f2437;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      border: 1px solid #c9973b;
+    }
+    .btn-link:hover { background: #1b3d5c; }
+
+    footer {
+      background: #d5dce3;
+      border-top: 1px solid #8c9cac;
+      padding: 8px 14px;
+      font-size: 11px;
+      color: #36495c;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #8c9cac;
+      }
+      nav a { display: inline-block; margin-right: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img class="brand-mark" src="GYBE%20G%20Anchor%20BLACK.png" alt="GYBE Works G Anchor emblem" />
+      <div class="brand-text">
+        <h1>GYBE WORKS</h1>
+        <p class="tagline">Custom Marine &amp; Equipment Covers &bull; Dodgers, Biminis &amp; Heavy Canvas Repair</p>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span><span class="status-dot">&#9679; SHOP STATUS:</span> Accepting custom builds &amp; repair turnarounds</span>
+      <span>Service Area: SF Bay Area (Peninsula, South Bay, East Bay) &amp; Santa Cruz </span>
+    </div>
+
+    <div class="layout">
+      <nav aria-label="Site navigation">
+        <div class="wordmark-box">
+          <img src="GYBE-Outline-Logo-Black-Background1%20%5BConverted%5D.png" alt="GYBE outline wordmark" />
+        </div>
+        <div class="nav-title">Directory</div>
+        <a href="#about">&raquo; Home / About</a>
+        <a href="#services">&raquo; Services</a>
+        <a href="#materials">&raquo; Materials &amp; Specs</a>
+        <a href="#repairs">&raquo; Repair Bench</a>
+        <a href="#gallery">&raquo; Project Examples</a>
+        <a href="#quote">&raquo; Request a Quote</a>
+
+        <div class="sidebar-box">
+          <strong>Direct Contact</strong><br />
+          Caelan Bacon<br />
+          <a href="mailto:caelanbacon@gmail.com" style="display:inline; border:none; background:none; padding:0; font-weight:normal; text-decoration:underline;">caelanbacon@gmail.com</a>
+        </div>
+      </nav>
+
+      <main>
+        <h2 id="about">Built to Hold Up</h2>
+        <div class="callout">
+          <strong>GYBE Works</strong> handles custom cover fabrication and heavy canvas repairs for sailboats, powerboats, patio gear, and outdoor equipment. Every job is patterned cleanly, stitched with UV-rated thread, and fitted with corrosion-resistant hardware.
+        </div>
+
+        <h2 id="services">What We Do</h2>
+        <ul>
+          <li><strong>Custom Fabrication:</strong> Dodgers, biminis, sail covers, helm &amp; winch covers, and fitted equipment covers built from scratch or existing templates.</li>
+          <li><strong>Restitching &amp; Reinforcement:</strong> Re-sewing blown UV seams, patching chafe points, and adding wear leather or webbing reinforcements.</li>
+          <li><strong>Clear Vinyl &amp; Windows:</strong> Replacing cloudy, cracked, or yellowed dodger and enclosure window panels.</li>
+          <li><strong>Hardware &amp; Fasteners:</strong> Installing and replacing marine snaps, turn-buttons, zippers, track slides, and tie-down straps.</li>
+        </ul>
+
+        <h2 id="materials">Standard Materials &amp; Specs</h2>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Standard Spec</th><th>Why It Matters</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fabric</td><td>Solution-dyed marine acrylic</td><td>Resists UV fade, rot, and mildew</td></tr>
+            <tr><td>Thread</td><td>UV-bonded polyester</td><td>Built for high-tension outdoor seams</td></tr>
+            <tr><td>Fasteners</td><td>Stainless / marine-grade snaps &amp; locks</td><td>Prevents seizing and salt corrosion</td></tr>
+            <tr><td>Windows</td><td>Clear marine vinyl</td><td>Clean optical clarity &amp; flex</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="repairs">Typical Repair Bench Work</h2>
+        <ul>
+          <li>Full seam restitch on sun-baked biminis and mainsail covers</li>
+          <li>Heavy-duty zipper replacements on enclosures and bags</li>
+          <li>Torn grommet/snap pull-out patching and backing reinforcement</li>
+        </ul>
+
+        <h2 id="gallery">Project Examples</h2>
+        <p>All inquiries welcome — below are just some project examples.</p>
+        <div id="job-grid" class="job-grid"></div>
+
+        <h2 id="quote">Request a Quote</h2>
+        <ol>
+          <li><strong>Type of job:</strong> New custom cover or repair</li>
+          <li><strong>Photos:</strong> 2–3 clear shots (overall + close-up of damage or mounting hardware)</li>
+          <li><strong>Rough dimensions</strong> and boat/item make if applicable</li>
+          <li><strong>Location &amp; timeline:</strong> Drop-off or on-hull patterning</li>
+        </ol>
+        <p><strong>Email:</strong> <a href="mailto:caelanbacon@gmail.com">caelanbacon@gmail.com</a></p>
+        <p><a class="btn-link" href="mailto:caelanbacon@gmail.com?subject=GYBE%20Works%20Canvas%20Quote%20Request">Email Caelan for a Quote</a></p>
+      </main>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 GYBE Works &bull; gybeworks.com</span>
+      <span>Quotes: caelanbacon@gmail.com</span>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded job photo viewer">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span id="lb-title">Job Photo</span>
+        <button id="lb-close" class="job-btn" type="button">Close (Esc)</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <button id="lb-prev" class="job-btn" type="button">&laquo; Prev</button>
+        <span id="lb-meta"></span>
+        <button id="lb-next" class="job-btn" type="button">Next &raquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const JOB_SECTIONS = [
+      {
+        title: "Full Enclosures",
+        files: [
+          "Full Enclosure Beige Interior.jpg",
+          "Full Enclosure Beige Aft.jpg",
+          "Full Enclosure Beige Aft Port.jpg",
+          "Full Enclosure Beige Aft Sarboard.jpg",
+          "Full Enclosure Beige Starboard.jpg"
+        ]
+      },
+      {
+        title: "Custom Fender Covers",
+        files: [
+          "Fender Cover Side View.jpg",
+          "Fender Cover Top View.jpg"
+        ]
+      },
+      {
+        title: "Halyard Loop Repairs",
+        files: [
+          "Main Halyard Loop Before.jpg",
+          "Main Halyard Loop After A.jpg",
+          "Main Halyard Loop After B.jpg",
+          "Bosun Chair View.jpg"
+        ]
+      },
+      {
+        title: "Sail Repairs with Dacron Patches",
+        files: [
+          "Sail Patch Jobs A (Before).jpg",
+          "Sail Patch Jobs B.jpg",
+          "Sail Patch Jobs C.jpg",
+          "Sail Patch Jobs D.jpg"
+        ]
+      },
+      {
+        title: "Sail Stitch Repairs",
+        files: [
+          "Herringbone Stitch.jpg",
+          "Sail Repair Post Install.jpg"
+        ]
+      },
+      {
+        title: "Custom Chafe Protection",
+        files: [
+          "Anti Chafe.jpg"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("job-grid");
+    const state = JOB_SECTIONS.map(() => 0);
+    const cardRefs = [];
+
+    function setSmartSrc(imgEl, file) {
+      const candidates = [
+        encodeURI(file),
+        encodeURI(file.replace(/^Main Halyard Loop/i, "Halyard Loop"))
+      ];
+      let attempt = 0;
+      imgEl.onerror = () => {
+        attempt += 1;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt];
+        } else {
+          imgEl.onerror = null;
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
+    function updateCard(jobIdx) {
+      const job = JOB_SECTIONS[jobIdx];
+      const photoIdx = state[jobIdx];
+      const refs = cardRefs[jobIdx];
+      refs.count.textContent = `${photoIdx + 1} / ${job.files.length}`;
+      setSmartSrc(refs.img, job.files[photoIdx]);
+    }
+
+    function buildGrid() {
+      grid.innerHTML = "";
+      cardRefs.length = 0;
+
+      JOB_SECTIONS.forEach((job, jobIdx) => {
+        const box = document.createElement("div");
+        box.className = "job-box";
+
+        const header = document.createElement("div");
+        header.className = "job-header";
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = job.title;
+        const countSpan = document.createElement("span");
+        countSpan.className = "job-count";
+        header.append(titleSpan, countSpan);
+
+        const stage = document.createElement("div");
+        stage.className = "job-stage";
+        stage.title = "Click to expand";
+        const img = document.createElement("img");
+        img.alt = job.title;
+        stage.appendChild(img);
+        stage.addEventListener("click", () => openLightbox(jobIdx, state[jobIdx]));
+
+        const controls = document.createElement("div");
+        controls.className = "job-controls";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "job-btn";
+        prevBtn.textContent = "Prev";
+        prevBtn.addEventListener("click", () => {
+          state[jobIdx] = (state[jobIdx] - 1 + job.files.length) % job.files.length;
+          updateCard(jobIdx);
+        });
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "job-btn";
+        nextBtn.textContent = "Next";
+        nextBtn.addEventListener("click", () => {
+          state[jobIdx] = (state[jobIdx] + 1) % job.files.length;
+          updateCard(jobIdx);
+        });
+
+        controls.append(prevBtn, nextBtn);
+        box.append(header, stage, controls);
+        grid.appendChild(box);
+
+        cardRefs.push({ img, count: countSpan });
+        updateCard(jobIdx);
+      });
+    }
+
+    const lb = document.getElementById("lightbox");
+    const lbTitle = document.getElementById("lb-title");
+    const lbImg = document.getElementById("lb-img");
+    const lbMeta = document.getElementById("lb-meta");
+    const lbClose = document.getElementById("lb-close");
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+
+    let activeJob = 0;
+    let activePhoto = 0;
+
+    function syncLightbox() {
+      const job = JOB_SECTIONS[activeJob];
+      const file = job.files[activePhoto];
+      lbTitle.textContent = job.title;
+      lbImg.alt = job.title;
+      setSmartSrc(lbImg, file);
+      lbMeta.textContent = `${activePhoto + 1} / ${job.files.length}`;
+      state[activeJob] = activePhoto;
+      updateCard(activeJob);
+    }
+
+    function openLightbox(jobIdx, photoIdx) {
+      activeJob = jobIdx;
+      activePhoto = photoIdx;
+      syncLightbox();
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    lbPrev.addEventListener("click", () => {
+      const len = JOB_SECTIONS[activeJob].files.length;
+      activePhoto = (activePhoto - 1 + len) % len;
+      syncLightbox();
+    });
+    lbNext.addEventListener("click", () => {
+      const len = JOB_SECTIONS[activeJob].files.length;
+      activePhoto = (activePhoto + 1) % len;
+      syncLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") lbPrev.click();
+      if (e.key === "ArrowRight") lbNext.click();
+    });
+
+    buildGrid();
+  </script>
+</body>
+</html>
