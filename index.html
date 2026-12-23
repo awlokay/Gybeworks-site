@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GYBE Works — Custom Covers &amp; Canvas Repair</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #1e2a36;
+      background-image: linear-gradient(45deg, #22303e 25%, transparent 25%),
+                        linear-gradient(-45deg, #22303e 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #22303e 75%),
+                        linear-gradient(-45deg, transparent 75%, #22303e 75%);
+      background-size: 20px 20px;
+      color: #141c24;
+      font-family: Verdana, Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #e9edf1;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #4a5968;
+      border-bottom: 2px solid #4a5968;
+    }
+
+    /* Top Banner */
+    header {
+      background: #0f2437;
+      color: #f4f6f8;
+      padding: 14px 20px;
+      border-bottom: 4px solid #c9973b;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background: #081521;
+      border: 1px solid #c9973b;
+      padding: 4px;
+      box-sizing: border-box;
+      filter: invert(1) contrast(1.2);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .brand-text .tagline {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #c5d4e2;
+    }
+
+    /* Classic Status Bar */
+    .status-bar {
+      background: #d5dce3;
+      border-bottom: 1px solid #8c9cac;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: #203142;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .status-dot {
+      color: #1b6b3a;
+      font-weight: bold;
+    }
+
+    /* Layout Grid */
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Left Sidebar Navigation */
+    nav {
+      width: 190px;
+      background: #d5dce3;
+      border-right: 1px solid #8c9cac;
+      padding: 12px 10px;
+      box-sizing: border-box;
+    }
+    .wordmark-box {
+      background: #0f2437;
+      border: 1px solid #6b7c8c;
+      padding: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .wordmark-box img {
+      width: 100%;
+      max-height: 44px;
+      object-fit: contain;
+      filter: invert(1) contrast(1.2);
+      display: block;
+      margin: 0 auto;
+    }
+    .nav-title {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #36495c;
+      margin: 0 0 6px 2px;
+      letter-spacing: 0.5px;
+    }
+    nav a {
+      display: block;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      background: #f5f7f9;
+      color: #0f2437;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #6b7c8c;
+      border-bottom: 1px solid #6b7c8c;
+    }
+    nav a:hover {
+      background: #0f2437;
+      color: #ffffff;
+      border-color: #c9973b;
+    }
+    .sidebar-box {
+      margin-top: 14px;
+      padding: 8px;
+      background: #f5f7f9;
+      border: 1px solid #8c9cac;
+      font-size: 11px;
+      word-break: break-word;
+    }
+
+    /* Main Content Area */
+    main {
+      flex: 1;
+      min-width: 280px;
+      background: #ffffff;
+      padding: 16px 20px;
+    }
+    h2 {
+      font-size: 15px;
+      color: #0f2437;
+      margin: 18px 0 8px;
+      padding-bottom: 3px;
+      border-bottom: 2px solid #c9973b;
+    }
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    .callout {
+      background: #f4f7fa;
+      border: 1px solid #99aab9;
+      border-left: 4px solid #0f2437;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin: 8px 0 14px;
+    }
+    th, td {
+      border: 1px solid #99aab9;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #dce3ea;
+      color: #0f2437;
+    }
+    tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 7px 14px;
+      background: #0f2437;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      border: 1px solid #c9973b;
+    }
+    .btn-link:hover {
+      background: #1b3d5c;
+    }
+
+    /* Footer */
+    footer {
+      background: #d5dce3;
+      border-top: 1px solid #8c9cac;
+      padding: 8px 14px;
+      font-size: 11px;
+      color: #36495c;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #8c9cac;
+      }
+      nav a {
+        display: inline-block;
+        margin-right: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img
+        class="brand-mark"
+        src="assets/gybe-g-anchor.png"
+        alt="GYBE Works G Anchor emblem"
+      />
+      <div class="brand-text">
+        <h1>GYBE WORKS</h1>
+        <p class="tagline">Custom Marine &amp; Equipment Covers &bull; Dodgers, Biminis &amp; Heavy Canvas Repair</p>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span><span class="status-dot">&#9679; SHOP STATUS:</span> Accepting custom builds &amp; repair turnarounds</span>
+      <span>Service Area: South Bay / Bay Area Marinas</span>
+    </div>
+
+    <div class="layout">
+      <nav aria-label="Site navigation">
+        <div class="wordmark-box">
+          <img
+            src="assets/gybe-wordmark.png"
+            alt="GYBE outline wordmark"
+          />
+        </div>
+        <div class="nav-title">Directory</div>
+        <a href="#about">&raquo; Home / About</a>
+        <a href="#services">&raquo; Services</a>
+        <a href="#materials">&raquo; Materials &amp; Specs</a>
+        <a href="#repairs">&raquo; Repair Bench</a>
+        <a href="#quote">&raquo; Request a Quote</a>
+
+        <div class="sidebar-box">
+          <strong>Direct Contact</strong><br />
+          Caelan Bacon<br />
+          <a href="mailto:caelanbacon@gmail.com" style="display:inline; border:none; background:none; padding:0; font-weight:normal; text-decoration:underline;">caelanbacon@gmail.com</a>
+        </div>
+      </nav>
+
+      <main>
+        <h2 id="about">Built to Hold Up</h2>
+        <div class="callout">
+          <strong>GYBE Works</strong> handles custom cover fabrication and heavy canvas repairs for sailboats, powerboats, patio gear, and outdoor equipment. Every job is patterned cleanly, stitched with UV-rated thread, and fitted with corrosion-resistant hardware.
+        </div>
+
+        <h2 id="services">What We Do</h2>
+        <ul>
+          <li><strong>Custom Fabrication:</strong> Dodgers, biminis, sail covers, helm &amp; winch covers, and fitted equipment covers built from scratch or existing templates.</li>
+          <li><strong>Restitching &amp; Reinforcement:</strong> Re-sewing blown UV seams, patching chafe points, and adding wear leather or webbing reinforcements.</li>
+          <li><strong>Clear Vinyl &amp; Windows:</strong> Replacing cloudy, cracked, or yellowed dodger and enclosure window panels.</li>
+          <li><strong>Hardware &amp; Fasteners:</strong> Installing and replacing marine snaps, turn-buttons, zippers, track slides, and tie-down straps.</li>
+        </ul>
+
+        <h2 id="materials">Standard Materials &amp; Specs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Standard Spec</th>
+              <th>Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fabric</td>
+              <td>Solution-dyed marine acrylic</td>
+              <td>Resists UV fade, rot, and mildew</td>
+            </tr>
+            <tr>
+              <td>Thread</td>
+              <td>UV-bonded polyester</td>
+              <td>Built for high-tension outdoor seams</td>
+            </tr>
+            <tr>
+              <td>Fasteners</td>
+              <td>Stainless / marine-grade snaps &amp; locks</td>
+              <td>Prevents seizing and salt corrosion</td>
+            </tr>
+            <tr>
+              <td>Windows</td>
+              <td>Clear marine vinyl</td>
+              <td>Clean optical clarity &amp; flex</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="repairs">Typical Repair Bench Work</h2>
+        <p>Not sure if your existing cover is worth saving? Usually a restitch and fresh hardware buys several more seasons for a fraction of replacement cost. Common fixes include:</p>
+        <ul>
+          <li>Full seam restitch on sun-baked biminis and mainsail covers</li>
+          <li>Heavy-duty zipper replacements on enclosures and bags</li>
+          <li>Torn grommet/snap pull-out patching and backing reinforcement</li>
+        </ul>
+
+        <h2 id="quote">Request a Quote</h2>
+        <p>To get an estimate, send over a few quick details:</p>
+        <ol>
+          <li><strong>Type of job:</strong> New custom cover or repair</li>
+          <li><strong>Photos:</strong> 2–3 clear shots (overall + close-up of damage or mounting hardware)</li>
+          <li><strong>Rough dimensions</strong> and boat/item make if applicable</li>
+          <li><strong>Location &amp; timeline:</strong> Drop-off or on-hull patterning</li>
+        </ol>
+        <p>
+          <strong>Email:</strong> <a href="mailto:caelanbacon@gmail.com">caelanbacon@gmail.com</a>
+        </p>
+        <p>
+          <a class="btn-link" href="mailto:caelanbacon@gmail.com?subject=GYBE%20Works%20Canvas%20Quote%20Request">Email Caelan for a Quote</a>
+        </p>
+      </main>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 GYBE Works &bull; gybeworks.com</span>
+      <span>Quotes: caelanbacon@gmail.com</span>
+    </footer>
+  </div>
+</body>
+</html>
